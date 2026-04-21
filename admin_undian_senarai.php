@@ -84,7 +84,7 @@ if($total> 0){
     //jika $imej ada nilai kod tag imej
     if(!empty($imej)){
       $img = "<img src='$image_folder/$imej' class='border rounded' alt='Gambar Undian'
-      width='100%'";
+      width='100%'>";
     }else{
       $img = "";
     }

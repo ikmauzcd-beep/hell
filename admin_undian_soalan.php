@@ -36,7 +36,7 @@ if(mysqli_num_rows($result) > 0){
     window.location.replace('admin_undian_senarai.php'); </script>";
 }
 
-if(isset($_POST['idsoalan']) && isset($_POST['label_jawapan']) 
+if(isset($_POST['idsoalan']) && isset($_POST['label_Soalan']) 
     && isset($_POST['idjawapan']) && isset($_POST['label_jawapan'])){
 
 // Ini adalah string
@@ -53,19 +53,19 @@ $label_jawapan = $_POST['label_jawapan'];
 
 // Simpan soalan ke db
 
-$sql="INSERT INTO soalan (idsoalan, label_soalan, idundian)
+$sql="INSERT INTO soalan (idsoalan, label_Soalan, idundian)
  VALUES ('$idsoalan', '$label_Soalan', '$idundian')";
 
 $result= query($db, $sql);
 
 foreach ($idjawapan as $key => $idjawapan) {
 
-    if(!empty($idjawapan) && !empty($label_jawapan [$key]) ){
+    if(!empty($idjawapan) && !empty($label_jawapan[$key]) ){
 
     $sql = "INSERT INTO jawapan (idjawapan, label_jawapan, idsoalan)
     VALUES ('$idjawapan', '$label_jawapan[$key]', '$idsoalan')";
 
-    $result = query($db, $sql);
+$result = query($db, $sql);
 
 }
 
@@ -83,26 +83,16 @@ window.location.replace('admin_undian_soalan.php?idundian=$idundian'); </script>
 <form method="POST" action="">
 
 <p>
-
 <label>ID Soalan</label><br>
-
-<input style="width: 100px" type='text' name='idsoalan' value="
-
+<input style="width: 100px" type='text' name='idsoalan'
 placeholder='ID Soalan' required>
-
-<input type='text' name='label_Soalan' placeholder='Label soalan'>
-
+<input type='text' name='label_Soalan' placeholder='Label Soalan'>
 </p>
-
 <label>Pilihan Jawapan:</label><br>
-
 <p>
-
-<input style="width: 100px" type='text' name='idjawapan[]'
+<input style="width:100px" type='text' name='idjawapan[]'
 placeholder='ID Jawapan' required>
-
 <input type='text' name='label_jawapan[]' placeholder='Label Jawapan' required>
-
 </p>
 
 <p id="input-jawapan">
@@ -110,7 +100,7 @@ placeholder='ID Jawapan' required>
 <input style="width: 100px" type='text' name='idjawapan[]'
 placeholder='ID Jawapan' required>
 
-<input type='text' name='label_jawapan[]' placeholder='Label_Jawapan' required>
+<input type='text' name='label_jawapan[]' placeholder='Label Jawapan' required>
 
 </p>
 
@@ -142,19 +132,19 @@ if($total > 0){
      echo "<table class = 'table table-bordered table-striped' border = '1'
      cellpadding = '4' cellspacing = '0'>
      <tr>
-     <th>Label Jawapan</th>
+     <th>Label Soalan</th>
+     <th>Pilihan Jawapan</th>
      <th>Tindakan</th>
      </tr>";
 
      while($row = mysqli_fetch_array($result)){
          
         $idsoalan = $row['idsoalan'];
-        $label_soalan = $row['label_Soalan'];
+        $label_Soalan = $row['label_Soalan'];
 
         $label_jawapan = "";
-        $sql = "SELECT * FROM jawapan WHERE idsoalan = '$idsoalan
-        
-        ORDER BY idjawapan ASC";
+        $sql = "SELECT * FROM jawapan WHERE idsoalan = '$idsoalan'
+            ORDER BY idjawapan ASC";
         $result2 = query($db, $sql);
 
         while($jaw = mysqli_fetch_array($result2)){
@@ -162,11 +152,11 @@ if($total > 0){
         }
 
         echo "<tr>
-        <td>$idsoalan : $label_soalan </td>
-        <td>$label_jawpapan </td>
-        <td><a class = 'btn btn-sm btn-danger' href= 'jawapanscript:void(0);'
+        <td>$idsoalan : $label_Soalan </td>
+        <td>$label_jawapan</td>
+        <td><a class = 'btn btn-sm btn-danger' href='javascript:void(0);'
         onclick = 'deletethis(\"$idsoalan\") '>Buang </a></td>
-        </tr?";
+        </tr>";
 }
 echo "</table>";
 }else{
