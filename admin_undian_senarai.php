@@ -63,8 +63,9 @@ $result = query($db,$sql);
 $total = mysqli_num_rows($result);
 
 if($total> 0){
-  echo "Jumlah: $total<br>";
-  echo "<table class='table table-bordered table-striped'border='1'
+  /*span is for styling specific text*/
+  echo "<span style='color: white;'>Jumlah: $total</span><br>";
+  echo "<table class='table table-bordered-custom table-striped'border='1'
     cellpadding='4' cellspacing='0'>
   <tr> <th width='200'>Imej</td> <th>Undian</td> <th class='text-end'>Tindakan</td> </tr>";
   while($row = mysqli_fetch_array($result)){

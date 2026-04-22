@@ -38,7 +38,7 @@ if( isset($_POST['jenisfont']) && isset($_POST['cursor']) ){
 <h2>Ketetapan Halaman</h2>
 <div class="w-50 m-auto">
 
-<h4>Saiz Teks</h4>
+<h4 style="color: #fffafa !important;">Saiz Teks</h4>
   <p>
     <a class='btn btn-sm btn-success' href='?font=plus'>+</a> 
     <a class='btn btn-sm btn-danger' href='?font=minus'>-</a> 
@@ -48,7 +48,7 @@ if( isset($_POST['jenisfont']) && isset($_POST['cursor']) ){
 
   <form method="POST" action="ketetapan.php"> 
   <div class="mb-3">
-  <h4>Jenis Font</h4>
+  <h4 style="color: white !important;">Jenis Font</h4>
     <select name="jenisfont" class="form-control">
 <?php  
 foreach ($senarai_fonts as $font) {
@@ -60,7 +60,7 @@ foreach ($senarai_fonts as $font) {
   </div>
 
   <div class="mb-3">
-  <h4>Efek Kursor</h4>
+  <h4 style="color: white !important;">Efek Kursor</h4>
     <select name="cursor" class="form-control">
 <?php  
 foreach ($senarai_cursors as $cur) {

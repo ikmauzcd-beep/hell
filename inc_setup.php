@@ -32,7 +32,7 @@ if(isset($_SESSION['tahap'])){
 function semak_undi($idundian, $idpengguna){
     global $db;
     // Semak jika respon pengguna SUDAH wujud
-    $sql = "SELECT respon.*, soalan.label_soalan, jawapan.label_jawapan FROM respon 
+    $sql = "SELECT respon.*, soalan.label_Soalan AS label_Soalan, jawapan.label_jawapan FROM respon 
             JOIN jawapan ON respon.idjawapan = jawapan.idjawapan
             JOIN soalan ON soalan.idsoalan = jawapan.idsoalan
             WHERE respon.idpengguna = '$idpengguna' 

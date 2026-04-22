@@ -51,9 +51,9 @@ $sql="SELECT * FROM pengguna $q GROUP BY idpengguna";
 $result= query($db,$sql);
 $total=mysqli_num_rows($result);
 if($total> 0){
-  echo "Jumlah:$total<br>";
+  echo "<span style='color :white;'>Jumlah:$total</span><br>";
   ?>
-  <table class='table table-striped table-sm' border='1' cellpadding='4' cellspacing='0'>
+  <table class='table table-bordered-custom table-striped table-sm' border='1' cellpadding='4' cellspacing='0'>
   <tr>
   <th>Bil.</th><th>ID Pengguna</th><th>Nama</th>
   <th>Tahap</th>

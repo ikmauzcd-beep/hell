@@ -1,7 +1,7 @@
 <footer class="footer mt-auto py-3">
   <div class="container">
-  <a href="ketetapan.php" class="btn btn-sm btn-outline-dark">Ketetapan</a>
-   &copy; Hak Cipta Terpelihara.
+  <a href="ketetapan.php" class="btn btn-sm btn-custom">Ketetapan</a>
+   <span style="color: white;">&copy; Hak Cipta Terpelihara.</span>
   </div>
 </footer>
 

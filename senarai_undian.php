@@ -9,7 +9,8 @@ $result = query($db,$sql);
 $total = mysqli_num_rows($result);
 
 if($total> 0){
-    echo "<table class='table table-bordered table-striped' border='1'
+    /*table striped utk alternate row colors*/ 
+    echo "<table class='table table-bordered-custom table-striped' border='2'
     cellpadding='4' cellspacing='0'>
     <tr><th width='200'>Imej</td><th>Undian</td>
     <th class='text-end'>Tindakan</td></tr>";
@@ -22,7 +23,7 @@ if($total> 0){
         if(semak_tamat($row['masa_tamat'])){
             $label_masa="Undian telah tamat:<span style='color:red'>$masa_tamat</span>";
         }else{
-            $label_masa="Tarikh tamat undian:<span style='color:green'>$masa_tamat</span>";
+            $label_masa="Tarikh tamat undian :<span style='color:green'>$masa_tamat</span>";
         }
         //umpuk pemboleh ubah dengan nilai daripada database
         $imej = $row['imej'];
