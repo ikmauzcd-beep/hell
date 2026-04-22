@@ -1,5 +1,5 @@
 <?php include('inc_header.php');
-semak_tahap(pengguna);
+semak_tahap('pengguna');
 
 if(isset($_POST['undian']) && isset($_POST['respon'])){
 

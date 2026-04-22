@@ -26,7 +26,7 @@ if(mysqli_num_rows($result)> 0){
 ?>
 <h2>Log Masuk </h2>
 <form method="POST" action="login.php" class="w-50 m-auto">
-<div class="mb-3"><label class="form-control">ID Pengguna</label>
+<div class="mb-3"><label >ID Pengguna</label>
 <input type="text" class="form-control" name="idpengguna"
 placeholder="Masukkan ID Pengguna" value="<?=$idpengguna?>"required>
 </div>

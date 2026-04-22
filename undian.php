@@ -39,7 +39,7 @@ if(mysqli_num_rows($result)>0){
 <div class='d-flex justify-content-center w-100 mb-2'>
     <div class='card'>
         <div class="card-header py-3 text-center">
-            <h2><?= $label_undian ?></h2>
+            <h4><?= $label_undian ?></h4>
                 <?php
                 if(!empty($imej)){
                     echo "<img src='$image_folder/$imej' class='border rounded'
@@ -73,7 +73,7 @@ if(mysqli_num_rows($result1)> 0){
             echo "<div class='form-check'>
             <input type='radio' name='respon[$idsoalan]' value='$idjawapan'
                 id='$idsoalan-$idjawapan' required>
-            <label for='$idsoalan-$idjawapan'>$label_jawapan</label>
+            <label for='$idsoalan-$idjawapan'><span style='color:black;'>$label_jawapan</span></label>
             </div>";
         }
     }
